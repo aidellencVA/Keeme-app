@@ -1,0 +1,17 @@
+{
+    "name": "키미 Memory Keeper",
+    "short_name": "키미",
+    "description": "50대 이상을 위한 기억 지킴이 앱",
+    "start_url": "./index.html",
+    "display": "standalone",
+    "background_color": "#FAF9F6",
+    "theme_color": "#4A7C59",
+    "icons": [
+        {
+            "src": "assets/icons/icon.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any maskable"
+        }
+    ]
+}

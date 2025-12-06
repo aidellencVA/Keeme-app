@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>키미 Memory Keeper</title>
+  <link rel="stylesheet" href="styles/main.css?v=3">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="assets/icons/icon.png">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+  <div id="app" class="app-container">
+    <!-- View Container -->
+    <main id="main-content" class="main-content">
+      <!-- Dynamic Content will be injected here -->
+    </main>
+
+    <!-- Bottom Navigation (Hidden on Onboarding) -->
+    <nav id="bottom-nav" class="bottom-nav hidden">
+      <a href="#home" class="nav-item" data-page="home">
+        <i data-lucide="home" class="nav-icon"></i>
+        <span>홈</span>
+      </a>
+      <a href="#schedule" class="nav-item" data-page="schedule">
+        <i data-lucide="calendar" class="nav-icon"></i>
+        <span>스케줄</span>
+      </a>
+      <a href="#shopping" class="nav-item" data-page="shopping">
+        <i data-lucide="shopping-cart" class="nav-icon"></i>
+        <span>장보기</span>
+      </a>
+      <a href="#bucketlist" class="nav-item" data-page="bucketlist">
+        <i data-lucide="heart" class="nav-icon"></i>
+        <span>버킷리스트</span>
+      </a>
+    </nav>
+  </div>
+
+  <!-- Scripts (Order Matters) -->
+  <script src="js/store.js?v=3"></script>
+  <script src="js/utils/weather.js?v=3"></script>
+  <script src="js/utils/demo_runner.js?v=3"></script>
+
+  <!-- Pages -->
+  <script src="js/pages/onboarding.js?v=3"></script>
+  <script src="js/pages/home.js?v=3"></script>
+  <script src="js/pages/schedule.js?v=3"></script>
+  <script src="js/pages/shopping.js?v=3"></script>
+  <script src="js/pages/bucketlist.js?v=3"></script>
+
+  <!-- Core -->
+  <script src="js/app.js?v=3"></script>
+  <script src="js/router.js?v=3"></script>
+
+  <script>
+    // Register Service Worker
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js')
+          .then(reg => {
+            console.log('SW registered');
+            // Force update check
+            reg.update();
+          })
+          .catch(err => console.log('SW registration failed', err));
+      });
+    }
+  </script>
+</body>
+
+</html>
